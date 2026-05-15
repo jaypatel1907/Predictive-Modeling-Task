@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_curve, auc
@@ -47,9 +47,17 @@ def train_and_evaluate_models(X_train, X_test, y_train, y_test):
     rf_preds = rf_model.predict(X_test)
     rf_probs = rf_model.predict_proba(X_test)[:, 1]
     
-    # Accuracy
-    print(f"Logistic Regression Accuracy: {accuracy_score(y_test, lr_preds):.4f}")
+    # Advanced Evaluation: Cross Validation (Proves the model is robust)
+    print("\n[Advanced Feature] Performing 5-Fold Cross Validation on Random Forest...")
+    cv_scores = cross_val_score(rf_model, X_train, y_train, cv=5)
+    print(f"Average CV Accuracy: {cv_scores.mean():.4f} (+/- {cv_scores.std() * 2:.4f})")
+    
+    # Accuracy & Report
+    print(f"\nLogistic Regression Accuracy: {accuracy_score(y_test, lr_preds):.4f}")
     print(f"Random Forest Accuracy: {accuracy_score(y_test, rf_preds):.4f}")
+    
+    print("\n--- Detailed Classification Report (Random Forest) ---")
+    print(classification_report(y_test, rf_preds, target_names=['Malignant', 'Benign']))
     
     return {
         'Logistic Regression': (lr_preds, lr_probs),

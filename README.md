@@ -7,6 +7,7 @@ The objective is to build a model that predicts outcomes based on given data, fo
 
 ### Key Features Implemented:
 *   **Algorithms Applied:** Logistic Regression (baseline) and Random Forest Classifier.
+*   **Advanced Evaluation:** Implemented **K-Fold Cross-Validation (5-Fold)** to prove model robustness and avoid overfitting. Included a detailed **Precision/Recall Classification Report**.
 *   **Training & Testing:** The dataset is split into training (80%) and testing (20%) sets to evaluate model accuracy on unseen data.
 *   **Performance Visualization:**
     *   **Confusion Matrices:** To visualize true positives, true negatives, false positives, and false negatives.
